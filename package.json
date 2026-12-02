@@ -1,0 +1,18 @@
+{
+  "name": "the-paklong-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Paklong Online Library - Gallery, Soundtracks & PDF Books with Cloudflare Workers, R2 & Neon PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "node scripts/init-db.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

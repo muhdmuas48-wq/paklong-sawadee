@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Paklong — Perpustakaan Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome">
+        <div class="brand-mark">TP</div>
+        <div>
+          <span class="brand-title">The Paklong</span>
+          <span class="brand-sub">Perpustakaan Digital</span>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Cari gambar, lagu, atau buku PDF..." aria-label="Carian perpustakaan" />
+      </div>
+
+      <div class="auth-actions" id="authActions">
+        <button class="btn btn-ghost" id="openLoginBtn">Log Masuk</button>
+        <button class="btn btn-primary" id="openRegisterBtn">Daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Arkib &amp; Koleksi Digital</p>
+        <h1>Galeri Gambar, Soundtrack &amp; Buku PDF dalam satu ruang.</h1>
+        <p class="hero-desc">Terokai koleksi visual, dengar runut bunyi pilihan, dan baca dokumen PDF terus dari pelayar anda. Daftar akaun untuk menyukai dan meninggalkan komen.</p>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-pill"><strong id="statImages">0</strong><span>Gambar</span></div>
+        <div class="stat-pill"><strong id="statAudio">0</strong><span>Lagu</span></div>
+        <div class="stat-pill"><strong id="statPdf">0</strong><span>Buku PDF</span></div>
+      </div>
+    </section>
+
+    <nav class="filter-bar" aria-label="Kategori media">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-type="all">Semua</button>
+        <button class="tab" data-type="image">Galeri Gambar</button>
+        <button class="tab" data-type="audio">Soundtrack Lagu</button>
+        <button class="tab" data-type="pdf">Buku PDF</button>
+      </div>
+      <div class="superadmin-cta" id="superadminBar" hidden>
+        <button class="btn btn-primary" id="openAdminModalBtn">+ Muat Naik / Admin</button>
+      </div>
+    </nav>
+
+    <section id="mediaGrid" class="media-grid" aria-live="polite">
+      <div class="empty-state">Memuatkan koleksi perpustakaan...</div>
+    </section>
+  </main>
+
+  <!-- Sticky Audio Player Bar -->
+  <div class="audio-bar" id="audioBar" hidden>
+    <div class="container audio-bar-inner">
+      <div class="audio-meta">
+        <img id="playerCover" src="" alt="" class="player-cover" hidden />
+        <div class="player-cover-fallback" id="playerCoverFallback">♪</div>
+        <div class="player-text">
+          <div id="playerTitle" class="player-title">Tiada lagu dimainkan</div>
+          <div id="playerArtist" class="player-artist">-</div>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <div class="audio-buttons">
+          <button class="icon-btn" id="prevTrackBtn" title="Lagu Sebelum">⏮</button>
+          <button class="play-circle-btn" id="playPauseBtn" title="Main / Jeda">▶</button>
+          <button class="icon-btn" id="nextTrackBtn" title="Lagu Seterusnya">⏭</button>
+        </div>
+        <div class="audio-progress-row">
+          <span id="currentTimeLabel" class="time-label">0:00</span>
+          <input type="range" id="seekBar" min="0" max="100" value="0" class="seek-bar" />
+          <span id="durationLabel" class="time-label">0:00</span>
+        </div>
+      </div>
+
+      <div class="audio-extra">
+        <button class="icon-btn" id="closeAudioBarBtn" title="Tutup Pemain">✕</button>
+      </div>
+    </div>
+    <audio id="audioElement" preload="metadata"></audio>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Log Masuk</h2>
+        <button class="icon-btn" data-close-modal="authModal">✕</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <div class="field" id="usernameField" hidden>
+          <label for="authUsername">Nama Pengguna</label>
+          <input type="text" id="authUsername" placeholder="cth: paklong_ali" minlength="3" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="authEmail" id="authEmailLabel">Emel atau Nama Pengguna</label>
+          <input type="text" id="authEmail" required placeholder="nama@contoh.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Kata Laluan</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 aksara" />
+        </div>
+        <p class="form-hint" id="registerHint" hidden>Nota: Pengguna pertama yang mendaftar (atau emel superadmin) akan menjadi Superadmin secara automatik.</p>
+        <p class="form-error" id="authError" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Log Masuk</button>
+      </form>
+      <div class="modal-footer-switch">
+        <span id="authSwitchText">Belum ada akaun?</span>
+        <button type="button" class="link-btn" id="authSwitchBtn">Daftar sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Detail / Lightbox / PDF Reader / Comments Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="detailTypeBadge">MEDIA</span>
+          <h2 id="detailTitle">Tajuk Media</h2>
+        </div>
+        <div class="modal-header-actions">
+          <a id="detailDownloadBtn" class="btn btn-ghost btn-sm" href="#" download>Muat Turun</a>
+          <button class="icon-btn" data-close-modal="detailModal">✕</button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-viewer" id="detailViewer"></div>
+        <div class="detail-sidebar">
+          <p class="detail-artist" id="detailArtist"></p>
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <div class="detail-actions">
+            <button class="btn btn-ghost like-btn" id="detailLikeBtn">
+              <span class="heart">♥</span> <span id="detailLikeCount">0</span> Suka
+            </button>
+          </div>
+
+          <hr class="divider" />
+          <h3>Komen (<span id="detailCommentCount">0</span>)</h3>
+
+          <form id="commentForm" class="comment-form">
+            <textarea id="commentInput" rows="2" placeholder="Tulis komen anda..." maxlength="1000" required></textarea>
+            <button type="submit" class="btn btn-primary btn-sm">Hantar Komen</button>
+          </form>
+          <p class="form-hint" id="commentLoginHint" hidden>Sila log masuk untuk meninggalkan komen.</p>
+
+          <div id="commentsList" class="comments-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Superadmin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Panel Superadmin</h2>
+        <button class="icon-btn" data-close-modal="adminModal">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab active" data-admin-tab="upload">Muat Naik Kandungan</button>
+        <button class="tab" data-admin-tab="users">Urus Pengguna</button>
+      </div>
+
+      <div id="adminUploadPane">
+        <form id="uploadForm" class="stack-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="uploadType">Kategori</label>
+              <select id="uploadType" required>
+                <option value="image">Galeri Gambar</option>
+                <option value="audio">Soundtrack Lagu</option>
+                <option value="pdf">Buku Dokumen PDF</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="uploadAuthor">Artis / Penulis / Jurugambar</label>
+              <input type="text" id="uploadAuthor" placeholder="Pilihan" maxlength="150" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="uploadTitle">Tajuk</label>
+            <input type="text" id="uploadTitle" required placeholder="Tajuk karya..." maxlength="200" />
+          </div>
+
+          <div class="field">
+            <label for="uploadDesc">Penerangan</label>
+            <textarea id="uploadDesc" rows="2" placeholder="Sinopsis atau catatan ringkas..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="uploadFile">Fail Utama (Gambar / Audio / PDF)</label>
+            <input type="file" id="uploadFile" required accept="image/*,audio/*,application/pdf" />
+          </div>
+
+          <div class="field" id="coverField" hidden>
+            <label for="uploadCover">Gambar Kulit (Pilihan untuk Lagu / PDF)</label>
+            <input type="file" id="uploadCover" accept="image/*" />
+          </div>
+
+          <p class="form-error" id="uploadError" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full" id="uploadSubmitBtn">Muat Naik ke R2 &amp; Simpan</button>
+        </form>
+      </div>
+
+      <div id="adminUsersPane" hidden>
+        <div id="usersList" class="users-list">Memuatkan senarai pengguna...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

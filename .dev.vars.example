@@ -1,0 +1,6 @@
+# Salin fail ini ke .dev.vars untuk pembangunan tempatan (local dev)
+# Copy this file to .dev.vars for local development
+
+DATABASE_URL="postgresql://USER:PASSWORD@EP-XXXX.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
+SESSION_SECRET="tukar-kepada-kunci-rahsia-yang-panjang-dan-rawak"
+SUPERADMIN_EMAIL="admin@paklong.com"
